@@ -1,7 +1,7 @@
 ---
 name: quicklook-plugin-ship
-description: 开发、维护、核对与交付 QuickLook 插件；覆盖 PAG、SVGA、AlphaVideo、Galacean Effects 播放器、MotionViewer 聚合预览插件、MotionCore 共享核心与原生 WPF 插件管理器的主程序、落地页、文档、README 双语模板与截图/GitHub 附件内嵌演示视频资源、打包流水线、仓库 About 区元数据与通知订阅、Release 双语文案与 CI 门禁、Windows 宿主自动冒烟测试、真实 WPF 面板自动截图与 README 资源校验、Skills 同步对齐。触发于复制插件模板、制作同系列落地页、重写或排版 README、说明共享核心与聚合版维护关系、打包 qlplugin、检查版本与发布差异、补齐仓库简介官网与 topics、写或核对 Release 说明、同步插件开发规范、自动验证真实 QuickLook 宿主预览。不把网页演示验收当成 Windows 宿主验收。
-version: 2.6.0
+description: 开发、维护、核对与交付 QuickLook 插件；覆盖 PAG、SVGA、AlphaVideo、Galacean Effects 播放器、MotionViewer 聚合预览插件、MotionCore 共享核心与原生 WPF 插件管理器的主程序、落地页、文档、README 双语模板与截图/GitHub 附件内嵌演示视频资源、打包流水线、仓库 About 区元数据与通知订阅、Release 双语文案与 CI 门禁、Windows 宿主自动冒烟测试、真实 WPF 面板自动截图/自动录屏与 README 资源校验、Skills 同步对齐。触发于复制插件模板、制作同系列落地页、重写或排版 README、说明共享核心与聚合版维护关系、打包 qlplugin、检查版本与发布差异、补齐仓库简介官网与 topics、写或核对 Release 说明、同步插件开发规范、自动验证真实 QuickLook 宿主预览。不把网页演示验收当成 Windows 宿主验收。
+version: 2.8.0
 ---
 
 # QuickLook 插件全链路对齐
@@ -10,7 +10,7 @@ version: 2.6.0
 
 ## 1. 从事实开始
 
-1. 明确本次范围：插件代码、网页、文档、CI、Skill 源/副本/工具链接，分别标记可修改与只读对象。
+1. 明确本次范围：插件代码、网页、文档、CI、Skill 源/工具链接，分别标记可修改与只读对象。
 2. 记录 Git 分支、HEAD、远端、dirty 状态和 sparse-checkout。磁盘缺文件先用 git ls-tree / git show 判断是否仅未展开；不因此全量拉取 Examples、Samples、官方主程序或大素材。
 3. 读 Plugin.cs、csproj、README、CHANGELOG、打包脚本、工作流、页面实际引用入口，以及本次涉及的最小服务代码。
 4. 建立“主插件 → README → 落地页宣称/演示 → Release → Pages”的证据矩阵。HEAD、公开 Release 与在线页面是三个不同版本。
@@ -43,7 +43,7 @@ version: 2.6.0
 
 - **拆分为两份对等文档**：`README.md`（English，GitHub 默认）+ `README.zh-CN.md`（简体中文）。两份章节数、顺序、表格与链接一一对应，语义对等不增减条目。骨架见 `templates/README.en.skeleton.md` / `templates/README.skeleton.md`。
 - **顶部居中三件套**：用 `<p align="center">` 依次居中放 ① Logo（`<img src="docs/assets/<product>-logo.*" width="96" height="96">`，SVG 源文件也应有固有 `width`/`height`，不要只写 `viewBox`）② 一行 shields.io 勋章（release、CI build、license 三个带链接的真实状态徽章 + QuickLook 4.x、platform、产品路线特性如 `WPF native · no WebView2`；链接指向真实 Releases / Actions / LICENSE，新增前先确认 URL 返回图片）③ 语言切换 `English | 简体中文`。图片内容更新后给 URL 加 `?v=N` 绕过 GitHub camo 缓存（同 URL 会继续返回旧图）。
-- **开头再放「相关仓库」表**：固定列规范仓库 `quicklook-plugin-ship`、同系列公开插件仓（播放器独立仓、MotionViewer 聚合预览仓、PluginManager，按实际产品列出其余仓）与 QuickLook 官方宿主，并各带一句定位；不要把私有工作仓库写进公开 README。
+- **开头再放「相关仓库」表**：固定列规范仓库 `quicklook-plugin-ship`、同系列公开插件仓（播放器独立仓、MotionViewer 聚合预览仓、PluginManager，按实际产品列出其余仓）与 QuickLook 官方宿主，并各带一句定位；表后补一句说明开发/发版需配合全局 `quicklook-plugin-ship` Agent Skill（`skilldo install --url ...` 或 `skilldo track-local`），不要声明或内嵌 Skill 副本；不要把私有工作仓库写进公开 README。
 - **固定章节顺序**：简介（含落地页地址）→ 功能特性 → 界面预览 → 安装（下载精确 `.qlplugin`、空格预览、官方安装器、重启）→ 使用方法（入口步骤 + 操作/快捷键表）→ 注意事项 → 系统要求 → 从源码构建（含自动测试入口）→ 项目结构 → 反馈 → 更新日志 → 版权与许可。
 - **注意事项必须写真实边界**：路由限制（如 Manager 不接管 `.qlplugin`）、未实测环境（如 Store 版数据目录）、已合入 `master` 但未发版的修复要注明 `Unreleased`、只读操作与显式写操作分开写（清空日志会截断文件）、热更新/卸载的重启语义；不得空泛或夸大。
 - **资源只用落地页同源 `docs/assets/`**：界面预览放真实面板截图（`real-tab-*.en.png` / `real-tab-*.zh.png` 等，2×2 表格即可），由仓库内 `Scripts/capture-screenshots.ps1` 按 §9.1 生成；`README.md` 用英文版、`README.zh-CN.md` 用中文版。与网页 mockup 区分并如实标注，没有真实截图就不拿示意图冒充实拍。演示视频源文件统一命名 `docs/assets/showcase.mp4`（供落地页与本地预览，不删除）。
@@ -80,16 +80,14 @@ version: 2.6.0
 7. 部署失败先读失败 job 日志；in-progress deployment 冲突与页面构建错误分开处理。只有当前任务明确授权部署时才取消/重试部署，且最终检查在线页面与提交对应关系。
 8. 提交、push、tag、公开发布和官方 Issue 分别遵循用户授权；研究/同步 Skill 不自动授权发布插件或页面。
 
-## 6. Skill 源和副本同步
+## 6. Skill 分发与全局安装
 
-规范源是独立 quicklook-plugin-ship 仓库。各插件仓的 `skills/quicklook-plugin-ship` 是随仓库携带的副本（含四个独立播放器仓、PluginManager 与总工作区聚合版），不能各改各的。
+规范唯一源是独立 quicklook-plugin-ship 仓库。插件仓不再携带 `skills/quicklook-plugin-ship` 副本；仓库只在 README 的「相关仓库」表和 AGENTS.md 中声明依赖全局 Skill，避免多份副本漂移。
 
-- 改源前保存基线；同步用 scripts/sync_replicas.py，默认 dry-run。只覆盖仍等于基线的文件；目标本地改动/额外文件报冲突，不强行清理。
-- 部分拉取的仓库只增加 skills/quicklook-plugin-ship，保留原 sparse 列表；不展开样例和官方主程序。
-- 更新来源标记和内容哈希；未提交状态写明 working-tree digest，不能用旧 commit 冒充更新来源。
-- 通过 skilldo-cli 管理中心和已有工具链接。需要使用本地未发布修改时，明确记录 track-local 来源，随后 update 和 sync；不要把全局工具目录当独立源码仓库。
+- 全局安装：`skilldo install --url https://github.com/yancongya/quicklook-plugin-ship`；本地开发用 `skilldo track-local` 指向本地仓库，修改后按需 `skilldo update` 与 `skilldo sync`。不要把全局工具目录当独立源码仓库。
+- 工具侧使用真实软链接指向 SkillDo 中心；插件仓库内不内嵌 Skill，也不使用软链接或 Git 子模块。
 - 检查中心文件哈希、目标真实软链接及 SkillDo 注册状态。不得以数据库 status=ok 代替磁盘检查。
-- 项目仓库内副本保持真实文件，不替换为指向本机的软链接。同步报告区分本地副本、SkillDo 中心/链接、Git 远端；未 push 就不说远端已同步。
+- 同步报告区分本地源、SkillDo 中心/链接与 Git 远端；未 push 就不说远端已同步。
 
 ## 7. 仓库 About 区与通知订阅
 
@@ -144,6 +142,20 @@ PluginManager v1.3.0 已落地完整基准实现（2026-12），其余插件仓�
 - **一条命令与只读校验**：无参数运行生成全部资产；`-Check` 只读校验文件存在、像素尺寸、非空白以及 README/落地页引用，禁止残留旧的无语言后缀 `real-tab-<tab>.png`，退出码 0/1。支持 `-Only`、`-Locale`、`-Theme`、`-OutDir`、`-KeepFixture`。`.ps1` 保持 UTF-8 BOM 与 PowerShell 5.1 兼容。
 - **验收边界**：字体/DPI 会带来像素噪声，不把截图 diff 作为 CI 硬门禁；`-Check` 与人工查看 contact sheet 即可。截图生成可放本机或 Windows CI artifact，不自动 commit 或部署 Pages；交付前确认无 PII、无裁切、无错位、无遗留旧图。
 - 模板见 `templates/ui-capture.ps1`；参考实现见 PluginManager 仓 `Scripts/capture-screenshots.ps1`（2026-12 起）。
+
+### 9.2 真实面板自动录屏与演示视频
+
+播放器插件（GalaceanEffectsViewer、MotionViewer 等）的实操演示视频同样由仓库内脚本生成，不再手工录屏：`Scripts/record-demo.ps1` 复用真实 WPF/WebView2 面板离屏挂载（`Opacity=0.01`、位于屏幕外），用 `CoreWebView2.ExecuteScriptAsync` 驱动真实 DOM 控件，用 `CoreWebView2.CapturePreviewAsync` 按 JPEG 抓帧，再由本机 `ffmpeg` 编码为 H.264 `yuv420p`、无音轨、带 `+faststart` 的 `docs/assets/showcase.mp4`。
+
+- **录制入口**：`capture-screenshots.ps1 -Video` 通过 `powershell -STA` 调用同目录 `record-demo.ps1` 并透传 `-Locale`、`-BundleBin`、`-OutDir`、`-VideoOut`；运行前须先完成 Release 构建，且 PATH 上有 `ffmpeg`。支持 `zh-CN`（默认）与 `en-US`，基准 1000×700、`Zoom=1`、`Fps=10`。
+- **操作时间线**：`record-demo.ps1` 内维护声明式 `Timeline`（毫秒 → JS 点击/输入），覆盖播放控制、信息、文件结构、背景切换、播放选项、格式接管菜单以及画布交互（`wheel` 做 Ctrl+滚轮缩放、`drag` 做拖拽平移、`dblclick` 做双击复位）等真实交互；MotionViewer 这类聚合插件可在同一帧目录分段录制多个格式样本（PAG → SVGA → Alpha Video → Galacean Effects），最后统一编码。
+- **可见操作提示**：`record-demo.ps1` 只在录制期间向页面临时注入 `window.__demo`（光标 `#__demoCursor`、点击涟漪 `.__demoRipple`、`click()`/`setSearch()`/`drag()`/`wheel()`/`dblclick()`）；这些不属于插件运行时，不要写进插件源码。拖拽和滚轮通过真实 `MouseEvent`/`WheelEvent` 派发到画布/舞台（如 `#pagCanvas`、`#canvas`、`#canvasWrap`、`#stage canvas`），并同步移动演示光标。录制前等待面板 `loaded` 消息并留 1–2 秒静置预热，让画面与字体稳定。
+- **拟人鼠标节奏**：演示光标禁止直线瞬移或固定延时。WebView 端用 `setTimeout` 驱动三次贝塞尔曲线 + ease-in-out（不用 rAF，避免离屏 WebView2 节流），按距离动态时长约 230–330ms，落点带轻微随机偏移，点击前悬停约 45–80ms 并有按压缩放与点击涟漪；拖拽沿弯曲路径 ease-in-out 移动并连续派发 `mousemove`；滚轮每步间隔带轻微抖动；打字/退格按约 38–120ms 随机节奏。mock 文件管理器光标用同一套缓动/三次贝塞尔逻辑（`Get-HumanPoint`），预滚约 1.8s、点击/Space 前留停顿与按下反馈、切换文件约 0.85s 曲线移动，并在 `record-demo.ps1` 的 `Timeline` 中为这些停顿预留缓冲时间，不能挤占后续操作。
+- **编码与帧率**：离屏 `CapturePreviewAsync` 实测约 7–9 fps；不要把 `-framerate` 写死为 10，应按“实际写入帧数 / 实际录制耗时”计算输入帧率，保持接近实时。命令形如 `ffmpeg -y -framerate <actual> -i frame_%05d.jpg -vf "scale=out_range=tv,format=yuv420p" -c:v libx264 -preset medium -crf 20 -movflags +faststart -an docs/assets/showcase.mp4`。
+- **Mock 文件管理器场景**：`Scripts/mock-explorer.ps1`（`Compose-MockFileManagerFrames`）把真实抓帧合成到 2000×1124 画面：绘制完整的 Windows 11 风格文件资源管理器（标签页与窗口控制、导航/地址栏与搜索框、命令栏、左侧导航树、文件列表列与状态栏，含选中高亮、鼠标/点击涟漪、Space 键帽提示）；未打开预览时铺满整窗，不使用占位面板，按 Space 后在画面中央叠加真实 1000×700 面板帧作为浮层预览窗口，底部 Space 快捷键提示居中，并保留“界面模拟·预览为真实抓帧”说明。时间线自动生成“选中文件 → 按 Space 打开预览 → 点击另一文件切换预览 → 再按 Space 关闭预览”；文件管理器只作界面模拟，README 必须如实标注，预览区域必须是真实插件抓帧。
+- **验收**：生成后必须用 `ffmpeg -v error -i showcase.mp4 -f null -` 校验可解码，并抽取关键时间点帧（或拼 contact sheet）人工确认每个操作步骤（含 mock 文件管理器的选中/Space/切换/关闭）确实可见；`-Check` 额外校验 `docs/assets/showcase.mp4` 大小 >50KB、可解码，以及双语 README 均含 `user-attachments/assets/` 内嵌 URL。
+- **发布与入库**：`docs/assets/showcase.mp4` 保留在仓库内；README 用的 GitHub 附件 URL 用 `gh attach .\docs\assets\showcase.mp4 -R <owner>/<repo> --json href` 上传后，把 URL 单独成行写入双语 README 的界面预览说明下方。含中文的 `.ps1` 必须 UTF-8 BOM，并保持 PowerShell 5.1 兼容。
+- 模板见 `templates/record-demo.ps1` 与 `templates/mock-explorer.ps1`；参考实现见 `galaceaneffectsviewer/Scripts/record-demo.ps1`（同格式双文件切换）与 `QuickLook.Plugin.MotionViewer/Scripts/record-demo.ps1`（四格式分段，2026-12 起）。
 
 ## 10. 完成定义
 

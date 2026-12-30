@@ -10,15 +10,15 @@ QuickLook 播放器与管理器插件族的开发、落地页、文档、打包�
 - references/webview2-patterns.md：按需读取的播放器模式；不适用于所有产品。
 - workflow.md / checklist.md：执行与验收。
 - scripts/audit_alignment.py：只读跨仓审计，支持 sparse 工作树。
-- scripts/sync_replicas.py：默认 dry-run、基线冲突保护的副本同步。
 - references/scenarios.md：回归情景。
 - templates/host-smoke-test.ps1：真实 QuickLook 宿主的命名管道冒烟脚本模板（SKILL.md §9）。
+- templates/ui-capture.ps1 / templates/record-demo.ps1 / templates/mock-explorer.ps1：真实 WPF/WebView2 面板自动截图、自动录屏与 mock 文件管理器合成模板（SKILL.md §9.1 / §9.2）。
 - templates/README.skeleton.md / templates/README.en.skeleton.md：双语拆分的 README 模板，含 GitHub 附件 URL 内嵌演示视频写法（SKILL.md §3.1）。
 - templates/release-notes.md：Release 双语文案模板与 CI 拼装占位符（SKILL.md §8，参考实现见 PluginManager）。
 
 ## 使用和同步
 
-优先通过 SkillDo 安装/同步，不手工复制到各工具目录。远端版本使用 skilldo install --url 指向本仓库；本地未发布修改使用 skilldo track-local 指向本 Skill 源，再 update、sync。中心位于 SkillDo 管理目录，工具用真实软链接，插件仓库内的携带副本保留普通文件。
+优先通过 SkillDo 安装/同步，不手工复制到各工具目录。远端版本使用 skilldo install --url 指向本仓库；本地未发布修改使用 skilldo track-local 指向本 Skill 源，再 update、sync。中心位于 SkillDo 管理目录，工具用真实软链接。插件仓库不内嵌 Skill 副本，只在 README 和 AGENTS.md 中说明安装并配合全局 Skill 使用。
 
 本地审计和 Skill 同步不会自动发布插件、页面或官方 Issue。详见 SKILL.md。
 

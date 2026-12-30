@@ -32,6 +32,8 @@ One-line positioning ({FormatFullName} / data folder) + landing page URL: https:
 | [QuickLook.Plugin.PluginManager](https://github.com/yancongya/QuickLook.Plugin.PluginManager) | Plugin manager for QuickLook's data folder |
 | [QuickLook](https://github.com/QL-Win/QuickLook) | QuickLook host application |
 
+> Development and release work uses the global [quicklook-plugin-ship](https://github.com/yancongya/quicklook-plugin-ship) Agent Skill. Install it with `skilldo install --url https://github.com/yancongya/quicklook-plugin-ship` (or `skilldo track-local` for a local checkout); this repository does not bundle a copy.
+
 ## Features
 
 - **{Group title}**: {real capability 1}
