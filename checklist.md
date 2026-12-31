@@ -32,6 +32,17 @@
 - [ ] 包内主 DLL、Metadata 和运行资源已验证
 - [ ] 公开 Release 资产名、额外错名资产和客户端选择策略已核对
 
+## 图层预览与画布联动
+- [ ] 公共部分只改 `quicklook-plugin-ship/core/Shared/Web/motion-inspector.js` / `.css` 与 `MotionShell.xaml.cs`，跨仓快照由 `sync-motion-core.py` / `sync-motion-modules.py` 同步且无手改冲突
+- [ ] 面板关闭不创建行/不加载缩略图；打开后按可视区懒加载，关闭/换文件能取消旧任务、撤销临时 URL 并释放位图
+- [ ] 缩略图/悬停/固定预览如实区分“原始素材”“当前帧图层”“合成画面”；缺失素材、矢量、音频有占位与原因，不拿整帧冒充单层
+- [ ] 资源按 `resourceId` 去重并可反查引用层；替换资源后所有引用预览刷新；Ctrl/Cmd 多选与按钮动作状态正确
+- [ ] 只给有可靠边界的图层显示选框；选框不参与导出、不拦截画布拖动，随播放、缩放、平移、DPI 和窗口尺寸更新；Esc 优先清选择/关闭浮层
+- [ ] 隐藏/独显/定位保留 baseline 与依赖，退出、重置、换文件或报错可恢复；无可靠能力的格式不声明对应动作
+- [ ] Galacean 选框与 `pickAt`/`boundsFor` 对齐，画布点击选中等于拾取结果，拖拽不误选，隐藏/独显节点不参与拾取；重名/未映射项保守禁用
+- [ ] 各格式 `Scripts/test-inspector.ps1` 独立版与 `-BundleBin` 聚合版通过；`scripts/test-motion-inspector.ps1` / `-Suite Inspector` 或 `build-motion.ps1 -Test` 通过
+- [ ] 改动图层预览性能相关行为时，用 `scripts/benchmark-layer-inspector.ps1` 实测改动前后（旧构建用 `-BinDir`），保留 JSON 与中位数结论，不手填数字
+
 ## 仓库元数据
 - [ ] 各公开插件仓 description 同句式（`QuickLook plugin for …`）、无版本号与未发布承诺
 - [ ] website 指向 `status=built` 的自身 Pages；未部署项留空并说明

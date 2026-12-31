@@ -115,7 +115,7 @@ powershell -ExecutionPolicy Bypass -File Scripts/test-host.ps1
 
 ### 共用核心与维护方式
 
-播放器插件需说明本仓库只维护哪种格式的识别/适配业务，公共 WPF/WebView2 壳层与交互由 `MotionViewer.Core/Shared` 维护、本仓库 `MotionCore/` 是带 `manifest.json` 的同步快照且不可手改；聚合版 MotionViewer 复用共享核心与四个格式模块，总工作区构建自动同步核心并使用最新模块，独立版 Priority 与安装包分别发布。（非播放器插件可删除本节。）
+播放器插件需说明本仓库只维护哪种格式的识别/适配业务，公共 WPF/WebView2 壳层与交互由 `quicklook-plugin-ship` Skill 内的共享核心（`core/Shared`）维护、本仓库 `MotionCore/` 是带 `manifest.json` 的同步快照且不可手改；聚合版 MotionViewer 复用共享核心与四个格式模块，总工作区构建自动同步核心与四个格式模块快照，独立版 Priority 与安装包分别发布。（非播放器插件可删除本节。）
 
 ## 反馈
 

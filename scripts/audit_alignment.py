@@ -50,10 +50,10 @@ def audit(workspace,remote=None):
             repo=remote_record.get('repo',{})
             if repo.get('ok') and not json.loads(repo['data']).get('homepage'):flag('homepage-empty','Repository homepage is empty')
         result['repositories'].append(record)
-    core=workspace/'MotionViewer.Core/Shared'
+    core=workspace/'quicklook-plugin-ship/core/Shared'
     if core.is_dir():
         result['motionCore']=[]
-        for name in ['pagviewer','SvgaViewer','alphavideoviewer','galaceaneffectsviewer']:
+        for name in ['QuickLook.Plugin.PagViewer','QuickLook.Plugin.SvgaViewer','QuickLook.Plugin.AlphaVideoViewer','QuickLook.Plugin.GalaceanEffectsViewer']:
             folder=workspace/name
             stale=[]
             for src in sorted(core.rglob('*')):

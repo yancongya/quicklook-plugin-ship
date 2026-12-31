@@ -1,6 +1,6 @@
 ---
 name: quicklook-plugin-ship
-description: 开发、维护、核对与交付 QuickLook 插件；覆盖 PAG、SVGA、AlphaVideo、Galacean Effects 播放器、MotionViewer 聚合预览插件、MotionCore 共享核心与原生 WPF 插件管理器的主程序、落地页、文档、README 双语模板与截图/GitHub 附件内嵌演示视频资源、打包流水线、仓库 About 区元数据与通知订阅、Release 双语文案与 CI 门禁、Windows 宿主自动冒烟测试、真实 WPF 面板自动截图/自动录屏与 README 资源校验、Skills 同步对齐。触发于复制插件模板、制作同系列落地页、重写或排版 README、说明共享核心与聚合版维护关系、打包 qlplugin、检查版本与发布差异、补齐仓库简介官网与 topics、写或核对 Release 说明、同步插件开发规范、自动验证真实 QuickLook 宿主预览。不把网页演示验收当成 Windows 宿主验收。
+description: 开发、维护、核对与交付 QuickLook 插件；覆盖 PAG、SVGA、AlphaVideo、Galacean Effects 播放器、MotionViewer 聚合预览插件、MotionCore 共享核心与原生 WPF 插件管理器的主程序、落地页、文档、README 双语模板与截图/GitHub 附件内嵌演示视频资源、打包流水线、仓库 About 区元数据与通知订阅、Release 双语文案与 CI 门禁、Windows 宿主自动冒烟测试、真实 WPF 面板自动截图/自动录屏与 README 资源校验、Skills 同步对齐。触发于复制插件模板、制作同系列落地页、重写或排版 README、说明共享核心与聚合版维护关系、修改图层预览/结构面板/画布选框与性能基准、打包 qlplugin、检查版本与发布差异、补齐仓库简介官网与 topics、写或核对 Release 说明、同步插件开发规范、自动验证真实 QuickLook 宿主预览。不把网页演示验收当成 Windows 宿主验收。
 version: 2.8.0
 ---
 
@@ -24,7 +24,7 @@ version: 2.8.0
 | SvgaViewer | WebView2 + SVGAPlayer；.svga 1.x/2.x；当前 Priority 10 | 1.x ZIP 与 2.x zlib，JSZip/JSZipUtils；不可把历史错名资产当正确包；`MotionCore/` 为共享核心快照 |
 | AlphaVideoViewer | WebView2 + 自写 WebGL；.mp4/.mov/.m4v；当前 Priority 100 | vapc 优先，像素检测兜底；不承诺全部 YYEVA 动态替换能力；`MotionCore/` 为共享核心快照 |
 | GalaceanEffectsViewer | WebView2 + `@galacean/effects`；.json/.zip；当前 Priority 20 | 顶层 `playerVersion`/`compositions` 与 ZIP 内场景检测；普通 JSON/ZIP 交回宿主；`MotionCore/` 为共享核心快照 |
-| MotionViewer | WebView2 聚合四格式；当前 Priority 101；格式接管菜单 | 复用 MotionCore 与四个格式模块，不重复格式判定；总工作区构建自动同步核心并使用最新模块；独立版不显示接管菜单 |
+| MotionViewer | WebView2 聚合四格式；当前 Priority 101；格式接管菜单 | 复用 MotionCore 与四个格式模块，不重复格式判定；总工作区构建自动同步核心与四个格式模块快照；独立版不显示接管菜单 |
 | PluginManager | 原生 WPF，无 WebView2；QuickLook 数据根目录；当前 Priority 100 | 明确排除 .qlplugin；官方安装器交接；受保护插件；延迟删除 |
 
 这些值是已核对的当前实现，不是未来所有插件的默认值。路由/限制与证据锚点见 references/product-contracts.md。仅 WebView2 路线需要 references/webview2-patterns.md；Manager 不需要浏览器播放器、音量、PNG 导出或自动隐藏播放栏。
@@ -53,9 +53,11 @@ version: 2.8.0
 
 ### 3.2 共享核心与聚合预览说明（2026-12 起）
 
-- 播放器插件族的公共层只在 `MotionViewer.Core/Shared` 维护；PAG / SVGA / Alpha Video / Galacean Effects 各独立仓只维护自己的格式判定（`Format.CanHandle` / `Priority` / 检测器）、播放适配器、格式专属界面和引擎运行库。`MotionModule.targets` 是独立版与聚合版共用的模块声明。
+- 播放器插件族的公共层只在 `quicklook-plugin-ship/core/Shared` 维护；PAG / SVGA / Alpha Video / Galacean Effects 各独立仓只维护自己的格式判定（`Format.CanHandle` / `Priority` / 检测器）、播放适配器、格式专属界面和引擎运行库。`MotionModule.targets` 是独立版与聚合版共用的模块声明。
 - 各独立仓的 `MotionCore/` 是 `sync-motion-core.py` 生成的共享核心快照（带 `manifest.json`），README 必须说明它不要手改；公共修复回到共享核心，验证独立版与聚合版后同步。
-- 总预览插件 `QuickLook.Plugin.MotionViewer` 复用共享核心与四个格式模块（Priority 101，带接管菜单）。总工作区 `scripts/build-motion.ps1` 先自动同步核心快照，再直接用四个格式模块的最新源码构建 MotionViewer；README 必须说明共享核心修复和格式业务更新会在下一次聚合版构建时自动进入总预览插件，但独立插件的 Priority 与安装包仍分别维护和发布。
+- 图层预览/结构面板的公共实现只在 `quicklook-plugin-ship/core/Shared/Web/motion-inspector.js` / `motion-inspector.css` 维护，`MotionShell.xaml.cs` 负责 `saveAsset`；各格式只在自己的 `Resources/Web` 适配结构行、原始素材/当前帧预览、选框、隐藏/独显、定位与导出。改后按格式运行 `Scripts/test-inspector.ps1`（独立版与 `-BundleBin` 聚合版），总工作区用 `scripts/test-motion-inspector.ps1` 或 `scripts/test-motion.ps1 -Workspace . -Suite Inspector`；性能按 `scripts/benchmark-layer-inspector.ps1` 实测改动前后并记录，不得手填数字。详见 [references/layer-inspector.md](references/layer-inspector.md)。
+- 在配套多仓工作区使用 Skill 内的 `scripts/test-motion.ps1 -Workspace <工作区> -Suite Check` 做快速验收。Full 执行 WebView2 回归，Offline 验证隔离构建，Landing 检查本地页面，Performance 测识别性能。Host 仅在用户授权重启宿主后配合 -RestartForTest 使用。单仓开发继续使用项目内 Scripts。
+- 总预览插件 `QuickLook.Plugin.MotionViewer` 复用共享核心与四个格式模块（Priority 101，带接管菜单）。Skill 的 `scripts/build-motion.ps1 -Workspace <总工作区>`（总工作区同名脚本仅转发） 先自动同步核心快照，再同步四个格式模块到唯一的 QuickLook.Plugin.MotionViewer 仓库并构建 MotionViewer；README 必须说明共享核心修复和格式业务更新会在下一次聚合版构建时自动进入总预览插件，但独立插件的 Priority 与安装包仍分别维护和发布。
 - 五个播放器插件（PagViewer、SvgaViewer、AlphaVideoViewer、GalaceanEffectsViewer、MotionViewer）的 `README.md` / `README.zh-CN.md` 必须成对说明：本仓库业务边界、`MotionCore` 共享快照不要手改、聚合版复用与自动构建关系、独立版 Priority/发布边界。相关仓库表用公开仓链接，项目结构后放 `### 共用核心与维护方式` / `### Shared core and maintenance` 对等段落。
 
 ## 4. 同系列落地页
@@ -118,7 +120,7 @@ PluginManager v1.3.0 已落地完整基准实现（2026-12），其余插件仓�
 
 ## 9. Windows 宿主自动冒烟测试（命名管道）
 
-涉及 PAG、SVGA、Alpha Video、Galacean Effects 或 MotionViewer 时，先读 [共用播放器与回归流程](references/motion-core.md)。修改公共框架只编辑工作区的 MotionViewer.Core/Shared，格式模块由各仓 MotionModule.targets 声明。独立仓没有总工作区时可直接使用已同步的 MotionCore 快照构建。保留原有格式判定和独立版安装方式。第三轮起，公共控件由 motion-layout.js 创建，通用交互在 motion-ui.js 和 motion-interactions.js 绑定。改动后需验证独立版和合并版的同一组交互，另行记录真实宿主结果；README/Skill 架构说明按 §3.2 同步。
+涉及 PAG、SVGA、Alpha Video、Galacean Effects 或 MotionViewer 时，先读 [共用播放器与回归流程](references/motion-core.md)（含共享核心框架定位、优点与代价、使用方法）。修改公共框架只编辑工作区的 quicklook-plugin-ship/core/Shared，格式模块由各仓 MotionModule.targets 声明。独立仓没有总工作区时可直接使用已同步的 MotionCore 快照构建。保留原有格式判定和独立版安装方式。第三轮起，公共控件由 motion-layout.js 创建，通用交互在 motion-ui.js 和 motion-interactions.js 绑定。改动后需验证独立版和合并版的同一组交互，另行记录真实宿主结果；README/Skill 架构说明按 §3.2 同步。
 
 真实 QuickLook 宿主验收不要默认交给人工。QuickLook 自带单实例命名管道 `QuickLook.App.Pipe.<当前用户SID>`（SID 取 `WindowsIdentity.GetCurrent().User.Value`），与全局热键走同一个入口，可直接驱动已安装的宿主与真实插件 DLL：
 
@@ -155,7 +157,7 @@ PluginManager v1.3.0 已落地完整基准实现（2026-12），其余插件仓�
 - **Mock 文件管理器场景**：`Scripts/mock-explorer.ps1`（`Compose-MockFileManagerFrames`）把真实抓帧合成到 2000×1124 画面：绘制完整的 Windows 11 风格文件资源管理器（标签页与窗口控制、导航/地址栏与搜索框、命令栏、左侧导航树、文件列表列与状态栏，含选中高亮、鼠标/点击涟漪、Space 键帽提示）；未打开预览时铺满整窗，不使用占位面板，按 Space 后在画面中央叠加真实 1000×700 面板帧作为浮层预览窗口，底部 Space 快捷键提示居中，并保留“界面模拟·预览为真实抓帧”说明。时间线自动生成“选中文件 → 按 Space 打开预览 → 点击另一文件切换预览 → 再按 Space 关闭预览”；文件管理器只作界面模拟，README 必须如实标注，预览区域必须是真实插件抓帧。
 - **验收**：生成后必须用 `ffmpeg -v error -i showcase.mp4 -f null -` 校验可解码，并抽取关键时间点帧（或拼 contact sheet）人工确认每个操作步骤（含 mock 文件管理器的选中/Space/切换/关闭）确实可见；`-Check` 额外校验 `docs/assets/showcase.mp4` 大小 >50KB、可解码，以及双语 README 均含 `user-attachments/assets/` 内嵌 URL。
 - **发布与入库**：`docs/assets/showcase.mp4` 保留在仓库内；README 用的 GitHub 附件 URL 用 `gh attach .\docs\assets\showcase.mp4 -R <owner>/<repo> --json href` 上传后，把 URL 单独成行写入双语 README 的界面预览说明下方。含中文的 `.ps1` 必须 UTF-8 BOM，并保持 PowerShell 5.1 兼容。
-- 模板见 `templates/record-demo.ps1` 与 `templates/mock-explorer.ps1`；参考实现见 `galaceaneffectsviewer/Scripts/record-demo.ps1`（同格式双文件切换）与 `QuickLook.Plugin.MotionViewer/Scripts/record-demo.ps1`（四格式分段，2026-12 起）。
+- 模板见 `templates/record-demo.ps1` 与 `templates/mock-explorer.ps1`；参考实现见 `QuickLook.Plugin.GalaceanEffectsViewer/Scripts/record-demo.ps1`（同格式双文件切换）与 `QuickLook.Plugin.MotionViewer/Scripts/record-demo.ps1`（四格式分段，2026-12 起）。
 
 ## 10. 完成定义
 

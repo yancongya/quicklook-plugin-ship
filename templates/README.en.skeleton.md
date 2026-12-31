@@ -114,7 +114,7 @@ The package is `QuickLook.Plugin.{ProductName}.qlplugin`.
 
 ### Shared core and maintenance
 
-Player plugins must explain which format's detection/adapter business this repository owns, that the shared WPF/WebView2 shell and interactions live in `MotionViewer.Core/Shared`, and that this repository's `MotionCore/` is a synced snapshot verified by `manifest.json` and must not be edited by hand; MotionViewer reuses the shared core and four format modules, the aggregate workspace build syncs the core and uses the latest format modules automatically, while standalone Priority and packages are released separately. (Delete this section for non-player plugins.)
+Player plugins must explain which format's detection/adapter business this repository owns, that the shared WPF/WebView2 shell and interactions live in the `quicklook-plugin-ship` Skill's shared core (`core/Shared`), and that this repository's `MotionCore/` is a synced snapshot verified by `manifest.json` and must not be edited by hand; MotionViewer reuses the shared core and four format modules, the aggregate workspace build syncs the core and four format-module snapshots automatically, while standalone Priority and packages are released separately. (Delete this section for non-player plugins.)
 
 ## Feedback
 
