@@ -11,7 +11,8 @@
 
 ## 文档与网页
 - [ ] 中英文 README、开发文档、落地页能力与依赖一致
-- [ ] README 已拆成 `README.md`（English）+ `README.zh-CN.md`（简中），顶部有语言切换，两份章节/链接一一对等（模板：SKILL.md §3.1、templates/README*.skeleton.md）
+- [ ] README 已拆成 `README.md`（English）+ `README.zh-CN.md`（简中），顶部有语言切换，两份章节/链接一一对等（模板：SKILL.md §3.1、templates/README*.skeleton.md；结构表：references/plugin-structure.md）
+- [ ] 仓库文件结构符合 `references/plugin-structure.md`：根目录公共文件/`.gitattributes`/`.sln`/`Scripts/` 入口齐全，格式专属目录和聚合/MotionViewer/PluginManager 例外按产品保留；不手改同步快照
 - [ ] README 顶部居中放 Logo（96px）、一行真实 shields.io 勋章（release/CI/license/QuickLook/platform/路线特性）与语言切换；随后是相关仓库表（quicklook-plugin-ship、同系列公开插件仓、QuickLook，不列私有工作仓库）
 - [ ] 界面预览使用落地页同源 `docs/assets/` 真实截图或已标注的示意图；`README.md` 用 `real-tab-*.en.png`、`README.zh-CN.md` 用 `real-tab-*.zh.png`，由仓库内 `Scripts/capture-screenshots.ps1` 生成（固定尺寸、2× 像素、清洗夹具数据根、无本机用户名）；`-Check` 全部 PASS，无旧的无语言后缀截图引用；演示视频源文件统一 `docs/assets/showcase.mp4` 且经 faststart 与解码校验
 - [ ] README 内嵌演示视频使用 GitHub 附件 URL 单独成行（不是 `[▶ showcase.mp4](docs/assets/showcase.mp4)` 普通链接，也不手写 `<video>`）；视频由 `Scripts/capture-screenshots.ps1 -Video` / `Scripts/record-demo.ps1` 从真实面板自动录制并抽帧确认操作可见（含 Windows 11 风格 mock 文件资源管理器选中文件/Space 浮层预览/切换与关闭、播放控制、面板开关、画布缩放/拖拽平移/复位，光标为曲线缓动人机节奏且预览区域为真实面板抓帧，SKILL.md §9.2）；GitHub 页面 HTML 已渲染 `<video controls>` 且签名视频源返回 200

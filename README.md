@@ -4,6 +4,7 @@ QuickLook 播放器与管理器插件族的开发、落地页、文档、打包�
 
 ## 文件
 - SKILL.md：入口与分层验收规则。
+- references/plugin-structure.md：插件仓库统一文件结构、根目录/脚本/文档约定、双语 README 固定章节表与产品例外。
 - references/motion-core.md：共享核心框架组成、优缺点与代价、使用方法、独立格式模块、总预览插件自动同步构建与回归流程。
 - references/layer-inspector.md：图层预览公共层、各格式能力/限制、`test-inspector` 专项测试与性能基准。
 - references/product-contracts.md：产品差异及源码锚点。

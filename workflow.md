@@ -1,7 +1,7 @@
 # 工作流：核对 → 改造 → 分层验证 → 同步
 
 1. 记录仓库/分支/dirty/sparse 与改动权限，先运行 scripts/audit_alignment.py。
-2. 从主插件源码建立证据矩阵，选择 PAG / SVGA / Alpha / Galacean Effects / MotionViewer 共享核心路线或原生 WPF；播放器改动先核对 `quicklook-plugin-ship/core/Shared`、格式模块 `MotionModule.targets` 与独立版 Priority，再按 SKILL.md §3.2 同步 README 架构说明。涉及结构面板/图层预览时先读 `references/layer-inspector.md`，确认公共 `motion-inspector` 与各格式适配的归属。
+2. 从主插件源码建立证据矩阵，选择 PAG / SVGA / Alpha / Galacean Effects / MotionViewer 共享核心路线或原生 WPF；新建、整理或核对仓库文件与 README 时先读 `references/plugin-structure.md`（统一根目录、脚本、文档与双语章节结构），播放器改动先核对 `quicklook-plugin-ship/core/Shared`、格式模块 `MotionModule.targets` 与独立版 Priority，再按 SKILL.md §3.2 同步 README 架构说明。涉及结构面板/图层预览时先读 `references/layer-inspector.md`，确认公共 `motion-inspector` 与各格式适配的归属。
 3. 改用户授权的层；模板复制后改造，不重写无关逻辑或删除未追踪资产。重写或新建 README 按 SKILL.md §3.1 双语模板（`README.md` + `README.zh-CN.md`，资源取 `docs/assets/`，截图用标准 Markdown，演示视频用 GitHub 附件 URL 单独成行）。
 4. 根据 checklist.md 分别做静态、浏览器、Windows 宿主、CI/Release 与 Pages 验证。Windows 宿主先跑命名管道自动冒烟（SKILL.md §9、templates/host-smoke-test.ps1）；未具备环境的层写待验。README / 落地页截图先运行 `Scripts/capture-screenshots.ps1`（SKILL.md §9.1、templates/ui-capture.ps1），更新资产后递增 `?v=` 并用 `-Check` 校验；演示视频用 `Scripts/capture-screenshots.ps1 -Video`（SKILL.md §9.2、templates/record-demo.ps1）生成 `docs/assets/showcase.mp4`，抽帧确认后上传 GitHub 附件并写入双语 README；宿主冒烟截图只留作验收证据，不直接充当 README 展示图。改共享核心或格式模块后按 `references/motion-core.md` 同步快照并运行 `build-motion.ps1 -Test`；图层预览改动用各仓 `Scripts/test-inspector.ps1` 和总工作区 `scripts/test-motion-inspector.ps1` 验证独立版与聚合版，性能相关改动再用 `scripts/benchmark-layer-inspector.ps1` 留改动前后实测数据。
 5. 复用经验先更新全局 quicklook-plugin-ship Skill 源；插件仓不内嵌副本，只在 README 与 AGENTS.md 说明配合全局 Skill 安装使用。
